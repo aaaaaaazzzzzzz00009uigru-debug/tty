@@ -1,0 +1,1401 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.top-bar {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  font-size: 10px;
+  padding: 0px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid  black;
+}
+
+.top-bar .left p {
+  margin: 10;
+  display: inline;
+
+}
+
+.top-bar .right a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+.top-bar .right i {
+  margin-left: 10px;
+}
+
+/* /// */
+.top-bar .left {
+  display: flex;
+  /* gap: 20px; */
+}
+
+.top-bar .left p {
+  position: relative;
+  padding: 0 12px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  line-height: 16px; 
+}
+.top-bar .left p::before,
+.top-bar .left p::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 0;
+  background-color: #bf60a6;
+  transition: height 0.3s ease;
+}
+
+/* خط من فوق */
+.top-bar .left p::before {
+  left: 0;
+  top: 0;
+}
+
+/* خط من تحت */
+.top-bar .left p::after {
+  right: 0;
+  bottom: 0;
+}
+
+/* عند الهوفر */
+.top-bar .left p:hover::before,
+.top-bar .left p:hover::after {
+  height: 16px;
+  transition: 1s;
+}
+
+/* /// */
+
+.right a {
+  position: relative;
+  /* padding: 0 5px; */
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+  padding-left: 0;
+  padding-right: 10;
+}
+
+/* الخطين الجانبيين */
+.right a::before,
+.right a::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 0;
+  background-color: #bf60a6;
+  transition: height 1s ease;
+}
+
+/* الشمال (before) من فوق لتحت */
+.right a::before {
+  left: 0;
+  top: 0;
+}
+
+/* اليمين (after) من تحت لفوق */
+.right a::after {
+  right: 0;
+  bottom: 0;
+}
+
+/* عند الهوفر الاتنين يكتملوا */
+.right a:hover::before,
+.right a:hover::after {
+  height: 100%;
+}
+
+/* أيقونات السوشيال فقط */
+.right a i {
+  color: black;
+  font-size: 10px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* عند hover: تغيّر اللون + تنعكس */
+.right a:hover i {
+  color: #bf60a6;
+  transform: scaleX(-1);
+}
+
+.right a:nth-child(1),
+.right a:nth-child(2) {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* /////////////////////////////////////////////////////////////////// */
+
+/* ====== الهيكل العام ====== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background-color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* ====== الشمال ====== */
+.header-left {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-left i {
+  background-color: #bf60a6;
+  color: #fff;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.span1 {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.span2 {
+  cursor: pointer;
+  font-weight: 100;
+  margin-left: 3px;
+}
+
+/* ====== النص + الخطين ====== */
+.header-center {
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+
+.header-center a {
+  position: relative;
+  display: inline-block;
+  padding: 4px 7px;
+  color: #333;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+/* الخطين */
+.header-center a::before,
+.header-center a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  transition: all 0.5s ease;
+}
+
+/* فوق يمين */
+.header-center a::before {
+  top: 0;
+  right: 0;
+  border-top: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
+
+.header-center a::after {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid transparent;
+  border-left: 2px solid transparent;
+}
+
+.header-center a:hover::before {
+  width: calc(100% - 2px); 
+  height: calc(100% - 2px);
+  border-top-color: #bf60a6;
+  border-right-color: #bf60a6;
+}
+
+.header-center a:hover::after {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  border-bottom-color: #bf60a6;
+  border-left-color: #bf60a6;
+}
+.header-center a:hover {
+  color: #bf60a6;
+}
+
+/* ====== Dropdown ====== */
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-center a {
+  text-decoration: none;
+  color: #333;
+  margin: 0  5px;
+
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none; /* مخفي */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 15px 20px;
+  gap: 30px;
+  white-space: nowrap;
+}
+
+.dropdown-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-section .title {
+  font-weight: 300; /* خط خفيف */
+  color: #555; 
+}
+
+.dotted-line {
+  height: 1px;
+  /* background-image: linear-gradient(to right, #555 50%, transparent 0%); */
+  background-size: 5px 1px;
+  background-repeat: repeat-x;
+  margin: 3px 0 8px;
+  width: fit-content; /* على قد الكلمة */
+  color: black;
+}
+
+.dropdown-section a {
+  font-weight: 300; /* خط خفيف */
+  /* color: #555; */
+  padding: 3px 0;
+  transition: color 0.3s;
+}
+
+.dropdown-section a:hover {
+  color: #bf60a6; /* اللون البينك */
+  transform: scale(1.1);
+}
+
+/* إظهار القائمة بالـ hover */
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown-content a::before,
+.dropdown-content  a::after{
+  content: none;
+}
+
+.dropdown-section .title {
+  width: 45;
+  /* color: #555; */
+  border-bottom: 1px dotted #555; /* خط منقط */
+  padding-bottom: 10px; /* مسافة صغيرة تحت النص */
+}
+/* ====== اليمين ====== */
+.header-right a {
+  margin-left: 15px;
+  color: #333;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.header-right a:hover {
+  color: #bf60a6;
+}
+
+.cart-container {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-container i {
+  font-size: 24px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  min-width: 18px;
+  text-align: center;
+}
+
+
+.cart-container i {
+  font-size: 24px;
+  color: #333;
+}
+
+.cart-container:hover .cart-count{
+  margin-top: -10px;
+}
+
+.cart-container:hover  i{
+  color: #bf60a6;
+}
+
+
+
+
+/* //////////////////////////////////// */
+
+
+
+.bottom-bar{
+  background-color: #000000;
+  color: rgb(0, 0, 0);
+  font-size: 14px;
+  padding: 10px 60px;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  z-index: 2;
+   position: relative;
+}
+
+.center{
+  color: #fff;
+  margin: 0  5px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.bottom-bar  a{
+  color: burlywood;
+  text-underline-offset: 5px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.bottom-bar  a:hover{
+  letter-spacing: 2px;
+}
+
+/* /////////////////////////// */
+/* 
+.image-wrapper  img{
+  width: 500;
+  float: right;
+  margin-top: -25px;
+} */
+
+.section1 {
+    display: flex;
+    justify-content: space-between; /* النص يسار والصورة يمين */
+    align-items: center;
+    padding: 40px 60px;
+}
+
+.image-wrapper {
+    position: relative;
+    z-index: 1; /* الصورة تحت البار */
+    margin-top: -60px;
+    
+}
+
+.image-wrapper img {
+    width: 390px; /* حجم الصورة */
+    height: auto;
+    
+    display: block;
+  filter: drop-shadow(-45px 15px 4px rgba(0, 0, 0, 0.2));
+}
+
+.content1{
+  text-align: center;
+   width: 400px;  /* أو العرض اللي يناسبك */
+  margin: 0 auto;
+}
+
+.content1 > * {
+  margin: 15px 0; /* 20px فوق وتحت، و0 يمين وشمال */
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+
+.content1  h1 {
+  font-family: 'Allura', cursive;
+  font-size: 30px;
+  font-weight: 300;
+  color: #bf60a6; /* اللون الأحمر */
+}
+
+
+.content1  h2{
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 40;
+}
+
+.content1  p{
+  color: #7c7c7c;
+  width: 400;
+}
+
+.content1  button{
+  width: 130;
+  height: 50;
+  color: #ffffff;
+  font-size: 15;
+  background-color: #000000;
+  border: none;
+}
+
+.content1  button:hover{
+  color: #000000;
+  background-color: #fff;
+  border: 1px  solid  black;
+  cursor: pointer;
+}
+/* //////////////////////////////////////////// */
+.container{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.parent {
+  display: flex;
+  justify-content: center;  /* يجيب العناصر في النص أفقياً */
+  align-items: center;      /* يظبطهم عمودياً لو في فرق */
+  gap: 60px;                /* المسافة بين كل div */
+  margin: 0 auto;           /* يخلي الـ parent نفسه في النص */
+  width: fit-content;       /* ياخد عرض المحتوى بس */
+}
+
+.section2{
+  display: flex;
+  justify-content:center;
+}
+
+.fashion1, .fashion2, .fashion3 {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.fashion1 img, .fashion2 img, .fashion3 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.fashion1:hover img,
+.fashion2:hover img,
+.fashion3:hover img {
+  transform: scale(1.1);
+}
+
+.fashion1::after, .fashion2::after, .fashion3::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  z-index: 1;
+}
+
+.info {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 2;
+  transition: bottom 0.10s ease-in-out;
+}
+
+.info h2 {
+  color: white;
+  margin: 0;
+  font-size: 21px;
+  transition: transform 0.4s ease;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.info a {
+  display: none;
+  margin-top: 10px;
+  padding: 5px 15px;
+  color: burlywood;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.fashion1:hover .info,
+.fashion2:hover .info,
+.fashion3:hover .info {
+  bottom: 20px; /* يطلع لفوق */
+  transition: 10s;
+}
+
+.fashion1:hover .info h2,
+.fashion2:hover .info h2,
+.fashion3:hover .info h2 {
+  transform: translateY(-10px);
+}
+
+.fashion1:hover .info a,
+.fashion2:hover .info a,
+.fashion3:hover .info a {
+  display: inline-block;
+}
+
+.info  a:hover{
+  letter-spacing: 1px;
+  
+}
+
+.info:hover{
+  transition: 5s;
+}
+
+/* ////////////////////////////////////////////////// */
+
+.section4 {
+  width: 90%;
+  margin: auto;
+  padding: 40px 0;
+}
+
+/* الهيدر الأساسي */
+header {
+  width: 100%;
+  border-bottom: 2px solid #ddd; /* الخط الرفيع الطويل */
+  padding: 15px 50px;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.left h2 {
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+}
+
+.right2 ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.right2 ul li a {
+  text-decoration: none;
+  font-size: 16px;
+  color: #333;
+  padding: 5px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+
+/* العنصر النشط */
+.right2 ul li a.active {
+  color: #bf60a6;
+}
+
+.right2 ul li a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -15px; /* يخليها على الخط الرفيع */
+  width: 100%;
+  height: 2px;
+  background-color: #bf60a6;
+}
+
+/*  */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: 20px  70px   50px  70px;
+}
+
+.product {
+  text-align: center;
+  position: relative;
+}
+
+.product-image {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.7s ease;
+  /* border-radius: 8px; */
+}
+
+.product-image .back {
+  transform: rotateY(180deg);
+}
+
+.product-image:hover .front {
+  transform: rotateY(180deg);
+}
+
+.product-image:hover .back {
+  transform: rotateY(0deg);
+}
+
+/* أيقونات */
+.icons {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  /* gap: 15px; */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.icons a {
+  background: white;
+  padding: 17px;
+  color: #333;
+  font-size: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.icons a:hover {
+  background: #bf60a6;
+  color: #fff;
+}
+
+.product-image:hover .icons {
+  opacity: 1;
+}
+
+/* النص والسعر */
+.product h3 {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.product:hover h3 {
+  color: #bf60a6;
+}
+
+.price {
+  font-size: 15px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: gray; /* اختياري عشان يبان باهت */
+}
+
+.lift  h2{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 20;
+}
+
+/* خط العنوان + انتقال لون ناعم */
+.section4 .left h2{
+  font-family: 'Montserrat', Arial, sans-serif; /* بدّليها لو عايزة */
+  font-size: 22;
+}
+
+/* اللون اللي هيظهر لما يحصل تفعيل */
+/* .section4 .left h2.highlight{
+  color: #bf60a6;
+} */
+
+/* لازم .product تكون position: relative — عندك موجودة بالفعل */
+.product:nth-child(1)::before{
+  content: "<";
+  position: absolute;
+  left: -30px;        /* عدّليها حسب المسافة اللي تناسبك */
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 48px/1 monospace;
+  color: #6e6e6e;
+  cursor: pointer;
+}
+
+
+
+.product:nth-child(4)::after{
+  content: ">";
+  position: absolute;
+  right: -30px;       /* عدّليها حسب المسافة اللي تناسبك */
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 48px/1 monospace;
+  color:  #6e6e6e;
+  cursor: pointer;
+}
+
+.product:nth-child(4)::after:hover{
+  color: #000000;
+}
+
+.main-title{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* /////////////////////////////////////////////////////////////////// */
+
+.section5 {
+  position: relative; /* عشان نخلي before & after يتحددوا بالنسبة للسكشن */
+}
+
+.costomer {
+  width: 100%;
+  height: 350px;
+  background-color: #ecf5ff;
+  border-top: 1px solid rgb(160, 160, 160);
+  border-bottom: 1px solid rgb(160, 160, 160);
+  position: relative;
+  text-align: center;
+}
+
+.conttent  h2{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 30;
+  letter-spacing: 1px;
+  margin-top: 40;
+}
+
+.conttent p {
+  font-size: 20;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  max-width: 600px;   /* أو أي مقاس أصغر يعجبك */
+  margin: 10px auto;  /* يخلي البراجراف في النص */
+  line-height: 1.6;   /* يخلي السطور مريحة */
+  color: #7c7c7c;
+  margin-top: 40px;
+}
+
+.img-content {
+  text-align: center; /* تخلي الكل في المنتصف */
+}
+
+.img-content img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: inline-block; /* نخليها جنب النص */
+  vertical-align: middle; /* لمحاذاة النص مع الصورة */
+  margin-right: 15px;
+}
+
+.img-content .text {
+  display: inline-block;
+  text-align: left; /* يخلي العنوان فوق البراجراف */
+  vertical-align: middle;
+}
+
+.img-content h3 {
+  margin: 0 0 5px;
+}
+
+.img-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.img-content{
+  margin-top: 40;
+}
+
+.text  h3{
+  font-size: 15;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.text  p{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+}
+
+/* القوس الشمال */
+.costomer::before {
+  content: "<";
+  position: absolute;
+  left: 100px;       /* خليه جوة شويه */
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 40px/1 monospace;
+  color:  #6e6e6e;      /* لون مختلف للتجربة */
+  z-index: 10;     /* فوق أي عناصر */
+}
+
+/* القوس اليمين */
+.section5::after {
+  content: ">";
+  position: absolute;
+  right: 100px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 700 40px/1 monospace;
+  color: #6e6e6e;
+  pointer-events: none;
+}
+
+/* //////////////////////////////////////////////////////////// */
+
+.product-image {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* الصورة الأمامية ثابتة */
+.product-image .front {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* تفضل فوق */
+}
+
+/* الصورة الخلفية تبدأ فوق */
+.product-image .back {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  z-index: 2; /* فوق الأمامية لكن شفافة */
+  transition: transform 1s ease;
+}
+
+/* عند hover الخلفية تنزل */
+.product-image:hover .back {
+  transform: translateY(0);
+}
+
+/* ====== الأيقونات ====== */
+.icons {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  z-index: 3; /* فوق كل الصور */
+}
+
+/* الأيقونات: تبدأ مخفية */
+.icons a {
+  background: white;
+  padding: 17px;
+  color: #333;
+  font-size: 20px;
+
+  opacity: 0;
+  transition: opacity 2s ease; /* ظهور تدريجي لمدة ثانية واحدة */
+}
+
+/* عند hover تظهر الأيقونات تدريجيًا */
+.product-image:hover .icons a {
+  opacity: 1;
+}
+
+.title-you{
+  margin-top: 50;
+  padding-bottom: 40;
+  text-align: center;
+  font-size: 30;
+  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* ////////////////////////////////////////////////////////////// */
+.new{
+  text-align: center;
+  margin-top: 20;
+  padding-bottom: 20;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: 30;
+}
+
+.section6{
+  background-color: #ecf5ff;
+  border-bottom:1px  solid #555;
+  border-top:1px  solid #555;
+}
+.parent-News {
+  display: flex;
+  justify-content: center;   /* يخليهم في النص */
+  gap: 20px;                 /* مسافة بين كل خبر */
+  flex-wrap: wrap;           /* لو الشاشة صغيرة ينزلوا تحت */
+}
+
+/* كل خبر */
+.parent-News div {
+  width: 340px;   /* صغر العرض */
+  padding: 10px;
+  overflow: hidden; /* يمنع أي حاجة تطلع برة */
+  padding-bottom: 20px;
+}
+
+/* الصور */
+.parent-News img {
+  width: 100%;
+  height: 320px;      /* حجم الصورة */
+  object-fit: cover;  /* تخلي الصورة تملى المساحة */
+  margin-bottom: 10px;
+  object-fit: cover;
+}
+
+.parent-News  .news  .p1{
+  font-size: 12;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: #7c7c7c;
+  margin-top: 10px;
+}
+
+.parent-News  .news  .p2{
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  margin: 15px  0   15px   0;
+  cursor: pointer;
+}
+
+.parent-News  .news  .p3{
+  font-size: 14;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: #7c7c7c;
+  margin-bottom: 15px;
+}
+
+.parent-News  .news  a{
+  color: #000000;
+    display: inline-block;  /* أو block */
+  margin-bottom: 20px;    /* دلوقتي المارجن هتشتغل */
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.news  a:hover{
+  transform: scale(1.1); /* يطلع لقدام وفوق */
+
+}
+
+.news  img:hover{
+ transform: scale(1.05); /* يطلع لقدام وفوق */
+  transition: 1s;
+
+}
+
+.news:hover  .p2{
+  color: #bf60a6;
+}
+
+/* //////////////////////////////////////////////////////////////////// */
+
+.parent-icons div {
+  display: inline-block;
+  width: 22%; /* تقريبًا 4 أعمدة مع مسافات */
+  margin: 1%;
+  text-align: center;
+  /* background-color: #f5f5f5; */
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.parent-icons i {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #9f9f9f;
+  margin-top: 20;
+}
+
+.icon  h3{
+  font-size: 15;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 5px  0  10px  0;
+}
+
+
+.icon  p{
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 13;
+  color: #555;
+  margin-bottom: 20;
+}
+
+.parent-icons {
+  text-align: center;
+}
+
+.parent-icons .icon {
+  display: inline-block;
+  width: 22%;
+  margin: 1%;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;   /* مهم لposition للأيقونات */
+  cursor: pointer;
+}
+
+.parent-icons .icon a {
+  display: inline-block;
+}
+
+.parent-icons .icon i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  font-size: 40px;
+  transition: all 0.3s ease;
+}
+
+.parent-icons .icon .icon1 {
+  color: #9f9f9f;   /* اللون الظاهر في البداية */
+  z-index: 2;
+}
+
+.parent-icons .icon .icon2 {
+  color: #000000;   /* اللون الثاني */
+  z-index: 1;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px); /* مخفي أسفل */
+}
+
+/* عند عمل هافر على أي أيقونة */
+.parent-icons .icon:hover .icon1 {
+  transform: translateX(-50%) translateY(-20px); /* تتحرك للأعلى */
+  opacity: 0;
+}
+
+.parent-icons .icon:hover .icon2 {
+  transform: translateX(-50%) translateY(0); /* تظهر مكان الأولى */
+  opacity: 1;
+}
+
+/* نصوص تحت الأيقونة */
+.parent-icons .icon h3 {
+  font-size: 15px;
+  margin: 50px 0 5px 0; /* خلي مساحة بين الأيقونات والنص */
+}
+
+.parent-icons .icon p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* ///////////////////////////////////////////////////////////////////////// */
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 40px 20px;
+}
+
+.newsletter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.newsletter .left-text {
+  flex: 1;
+  min-width: 200px;
+  text-align: left;
+}
+
+.newsletter .center-form {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+}
+
+.newsletter .right-icons {
+  flex: 1;
+  min-width: 200px;
+  text-align: right;
+}
+
+.newsletter form input {
+  padding: 10px;
+  width: 250px;
+  border: none;
+  outline: none;
+}
+
+.newsletter form button {
+  padding: 10px 20px;
+  background: #bf60a6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.social-icons a {
+  margin: 0 8px;
+  color: #fff;
+  font-size: 18px;
+}
+
+.line {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+ 
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  margin: 40px 0;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.footer-links {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-links h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 6px 0;
+}
+
+.footer-links ul li a {
+  color: #bbb;
+  text-decoration: none;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
+.copyright {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+  text-align: center;
+}
+
+.heart {
+  color: #bf60a6;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+.copyright a {
+  color: #bf60a6;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.copyright a:hover {
+  text-decoration: underline;
+  letter-spacing: 1px;
+}
+
+.left-text  h2{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-left: 50;
+  font-size: 22;
+  padding-bottom: 10;
+}
+
+.left-text  p{
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin-left: 50;
+  padding-top: 10;
+}
+
+.center-form  button:hover{
+    transform: scale(1.1);
+    transition: 0.5s;
+}
+
+.center-form  button{
+  margin-left: 5;
+}
+
+.social-icons  i:hover{
+    transform: scale(1.1);
+    color: #fff;
+}
+
+.social-icons  i{
+  color: #555;
+}
+
+.social-icons {
+  margin-right: 50; 
+  margin-top: 20;
+}
+
+.center-form{
+  margin-left: 50;
+}
+
+.footer-logo  i{
+  float: left;
+    background-color: #bf60a6;
+  color: #fff;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.footer-logo h2{
+  display: inline;
+}
+
+.footer-logo{
+   display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  margin-left: 50;
+  margin-top: -100;
+}
+
+
+.footer-logo  .span1 {
+  margin-left: 10px;
+  cursor: pointer;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.footer-logo  .span2 {
+  cursor: pointer;
+  font-weight: 300;
+  margin-left: 3px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* الكلمة Shop تكون رفيعة */
+
+
+/* اللينكات في القوائم */
+.footer-links ul li a  {
+  color: #bbb;
+  text-decoration: none;  /* شيل underline */
+  margin-right: 50;
+  display: inline-block;
+  /* font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; */
+  
+}
+
+.footer-links ul li a:hover {
+    color: #bbb;
+  text-decoration: underline; /* يظهر underline عند hover */
+    transform: scale(1.1);
+    transition: 1s;
+}
+
+
+/* الخط قبل آخر الجملة */
+.footer-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 20px 0;
+}
+
+.footer-links  h4{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-right: 50;
+ padding-bottom: 15;
+}
+
+.footer-links  a{
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 13;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
